@@ -1,0 +1,64 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+data/
+out/
+*.csv
+*.parquet
+*.tar.gz
+*.zip
+*.gz
+
+# ── Qdrant ────────────────────────────────────────────────────────────────────
+qdrant_storage/
+embbeding_snap/
+*.snapshot
+*.checksum
+
+# ── Spark ─────────────────────────────────────────────────────────────────────
+spark-warehouse/
+derby.log
+metastore_db/
+
+# ── Environment & Secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+secrets.json
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+.dockerignore
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── VS Code ───────────────────────────────────────────────────────────────────
+.vscode/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Evaluation outputs ────────────────────────────────────────────────────────
+evaluation/results/
+evaluation/*.csv
+evaluation/metrics_dashboard.ipynb
