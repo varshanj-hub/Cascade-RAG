@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.3
+    container_name: cascade_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      # IMPORTANT (WSL2): Qdrant storage must be on a Linux native filesystem.
+      # If running inside WSL2, replace ./qdrant_storage with an absolute Linux path
+      # such as /home/varsh/qdrant_storage to avoid NTFS incompatibility.
+      - ./qdrant_storage:/qdrant/storage
+      - ./embbeding_snap:/qdrant/snapshots
+    environment:
+      - QDRANT__STORAGE__ON_DISK_PAYLOAD=true
+    deploy:
+      resources:
+        limits:
+          memory: 4g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  cascade_api:
+    build: .
+    container_name: cascade_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override QDRANT_HOST so the API container reaches Qdrant by service name
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      # Mount fastembed cache so the model is not re-downloaded on every restart
+      - ~/.cache/fastembed:/root/.cache/fastembed
